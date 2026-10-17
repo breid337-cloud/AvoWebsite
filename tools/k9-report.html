@@ -1,0 +1,412 @@
+<title>Where the K9 Site Stands</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  /* House system, as used on the September checklist: a single measure column,
+     moss for structure, amber reserved for anything unresolved. */
+  :root {
+    --ground:  #f4f2ea;
+    --surface: #fbfaf6;
+    --sunk:    #eceade;
+    --ink:     #14170f;
+    --body:    #454b3c;
+    --muted:   #5f6553;
+    --rule:    #d8d5c6;
+    --moss:    #2f5741;
+    --moss-soft:#e2ebe3;
+    --amber:   #8a5313;
+    --amber-soft:#f6ebda;
+
+    --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:  #12150f;
+      --surface: #1b1f17;
+      --sunk:    #222719;
+      --ink:     #eef0e8;
+      --body:    #c2c8b6;
+      --muted:   #99a08c;
+      --rule:    #313724;
+      --moss:    #8fc0a3;
+      --moss-soft:#1b2a20;
+      --amber:   #e0a75f;
+      --amber-soft:#2a2114;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #12150f; --surface: #1b1f17; --sunk: #222719;
+    --ink: #eef0e8; --body: #c2c8b6; --muted: #99a08c; --rule: #313724;
+    --moss: #8fc0a3; --moss-soft: #1b2a20; --amber: #e0a75f; --amber-soft: #2a2114;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--body);
+    font-family: var(--sans); font-size: 1.0625rem; line-height: 1.62;
+    -webkit-text-size-adjust: 100%;
+  }
+  .sheet {
+    max-width: 46rem; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: clamp(1.75rem, 5vw, 4.5rem) 5rem;
+  }
+  @media (min-width: 34rem) {
+    .sheet { padding-left: max(2.5rem, env(safe-area-inset-left, 0px));
+             padding-right: max(2.5rem, env(safe-area-inset-right, 0px)); }
+  }
+
+  .masthead { border-bottom: 3px solid var(--moss); padding-bottom: 1.5rem; }
+  .eyebrow { font-size: 0.73rem; font-weight: 700; letter-spacing: 0.17em;
+    text-transform: uppercase; color: var(--moss); margin: 0 0 0.9rem; }
+  h1 { font-family: var(--display); font-weight: 600; color: var(--ink);
+    font-size: clamp(2rem, 7vw, 3.1rem); line-height: 1.05; margin: 0; text-wrap: balance; }
+  .standfirst { margin: 1.2rem 0 0; max-width: 58ch; font-size: 1.09rem; }
+  .standfirst strong { color: var(--ink); font-weight: 600; }
+
+  .stand { margin-top: 2.25rem; padding: 1.25rem 1.4rem;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 3px; }
+  .stand h2 { font-family: var(--sans); font-size: 0.76rem; font-weight: 700;
+    letter-spacing: 0.15em; text-transform: uppercase; margin: 0 0 0.8rem; color: var(--muted); }
+  .stand p { margin: 0 0 0.8rem; }
+  .stand p:last-child { margin-bottom: 0; }
+  .stand strong { color: var(--ink); }
+
+  .sources { list-style: none; margin: 0 0 0.9rem; padding: 0;
+    display: grid; gap: 0.55rem; font-size: 0.95rem; }
+  .sources li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem;
+    align-items: baseline; min-width: 0; }
+  .sources .age { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .scores { display: grid; gap: 1px; background: var(--rule);
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    border: 1px solid var(--rule); border-radius: 3px; overflow: hidden;
+    margin: 1.2rem 0 0.9rem; }
+  .score { background: var(--surface); padding: 0.95rem 1rem; min-width: 0; }
+  .score .v { font-family: var(--display); font-weight: 600; font-size: 1.9rem;
+    line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; display: block; }
+  .score .k { display: block; margin-top: 0.42rem; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  table.pack { width: 100%; border-collapse: collapse; margin: 1.1rem 0 0.4rem; font-size: 0.95rem; }
+  table.pack th, table.pack td { text-align: left; padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.pack th { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; }
+  table.pack td + td, table.pack th + th { text-align: right;
+    font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.pack tr.you td { color: var(--amber); font-weight: 600; }
+  table.pack tr:last-child td { border-bottom: 0; }
+  table.pack .t { display: block; color: var(--muted); font-size: 0.88rem; }
+  table.pack code { white-space: nowrap; }
+  .tablewrap { overflow-x: auto; min-width: 0; }
+  .caption { font-size: 0.88rem; color: var(--muted); margin: 0.5rem 0 0; }
+
+  .group { margin: 3.25rem 0 0; padding-top: 1.1rem; border-top: 1px solid var(--rule);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.9rem; }
+  .group h2 { font-family: var(--sans); font-size: 1.02rem; font-weight: 700; margin: 0; color: var(--ink); }
+  .group .note { font-size: 0.92rem; color: var(--muted); margin: 0; }
+
+  .item { display: grid; gap: 0 1.4rem; grid-template-columns: 2.6rem 1fr;
+    padding: 1.9rem 0; border-bottom: 1px solid var(--rule); }
+  .num { font-family: var(--display); font-weight: 600; font-size: 1.55rem;
+    color: var(--moss); line-height: 1.05; font-variant-numeric: tabular-nums; flex: none; }
+  .item > .body { grid-column: 2; min-width: 0; }
+  .item h3 { font-family: var(--sans); font-size: 1.2rem; font-weight: 700; color: var(--ink);
+    line-height: 1.3; margin: 0 0 0.5rem; text-wrap: balance; }
+  .item p { margin: 0 0 0.75rem; max-width: 60ch; }
+  .item p:last-child { margin-bottom: 0; }
+  .why { color: var(--muted); }
+  .item strong { color: var(--ink); font-weight: 600; }
+
+  .chip { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.22rem 0.6rem; margin-bottom: 0.7rem;
+    background: var(--amber-soft); color: var(--amber); border-radius: 2px; }
+  .chip--calm { background: var(--moss-soft); color: var(--moss); }
+
+  .how { margin-top: 1.1rem; padding: 1.05rem 1.2rem; background: var(--sunk);
+    border-left: 3px solid var(--moss); border-radius: 0 3px 3px 0; }
+  .how h4 { font-family: var(--sans); font-size: 0.74rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.7rem; color: var(--muted); }
+  .how ol, .how ul { margin: 0; padding-left: 1.15rem; }
+  .how li { margin-bottom: 0.5rem; }
+  .how li:last-child { margin-bottom: 0; }
+  .how p { margin: 0.8rem 0 0; font-size: 0.95rem; color: var(--muted); }
+  .how p:first-child { margin-top: 0; }
+
+  code { font-family: var(--sans); font-weight: 700; background: var(--surface);
+    border: 1px solid var(--rule); padding: 0.05em 0.35em; border-radius: 2px;
+    font-size: 0.96em; }
+
+  .close { margin-top: 3rem; }
+  .close h2 { font-family: var(--display); font-weight: 600; font-size: 1.55rem;
+    color: var(--ink); margin: 0 0 0.8rem; }
+  .close p { max-width: 60ch; }
+  .sign { margin-top: 2.5rem; padding-top: 1.2rem; border-top: 1px solid var(--rule);
+    font-size: 0.9rem; color: var(--muted); }
+
+  a { color: var(--moss); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; }
+
+  @media (max-width: 30rem) {
+    .item { grid-template-columns: 1.9rem 1fr; gap: 0 0.9rem; }
+    .num { font-size: 1.2rem; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .item, .how, .stand, .scores { break-inside: avoid; }
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <p class="eyebrow">Basingstoke K9 Companions &middot; 17 October 2026</p>
+    <h1>Where the K9 Site Stands</h1>
+    <p class="standfirst">
+      The site is the healthiest thing in the estate. Eleven pages, every one clean, a perfect
+      score on three of the four Lighthouse measures and 99 on the fourth. The on-page crawl
+      returned <strong>no findings at all</strong> &mdash; the only site of the three that did.
+      <strong>None of that has made the phone ring</strong>, because the work that would is not
+      on the website and never was.
+    </p>
+  </header>
+
+  <section class="stand">
+    <h2>What this is built from</h2>
+    <p>
+      Nothing was measured today. The site is not reachable from this machine, so every number
+      below comes from the last recorded run, and each one is dated.
+    </p>
+    <ul class="sources">
+      <li><span>Health scan &mdash; uptime, certificate, Lighthouse</span><span class="age">22 Sept &middot; 25 days</span></li>
+      <li><span>On-page crawl &mdash; all 11 pages read</span><span class="age">10 Sept &middot; 37 days</span></li>
+      <li><span>Search rankings &mdash; hand-read off Google, once</span><span class="age">9 Sept &middot; 38 days</span></li>
+    </ul>
+    <p class="why">
+      The scans are repeatable and machine-collected. The rankings are one reading from one
+      machine on one day, and Google personalises results, so treat them as a direction rather
+      than a measurement. Where our own written notes disagree with each other, that is flagged
+      below rather than resolved by picking one.
+    </p>
+  </section>
+
+  <div class="group">
+    <h2>The site itself</h2>
+    <p class="note">Health scan, 22 September</p>
+  </div>
+
+  <div class="scores">
+    <div class="score"><span class="v">99</span><span class="k">Performance</span></div>
+    <div class="score"><span class="v">100</span><span class="k">Accessibility</span></div>
+    <div class="score"><span class="v">100</span><span class="k">Best practices</span></div>
+    <div class="score"><span class="v">100</span><span class="k">SEO</span></div>
+    <div class="score"><span class="v">2.02s</span><span class="k">Largest paint</span></div>
+    <div class="score"><span class="v">401ms</span><span class="k">Response</span></div>
+  </div>
+  <p class="caption">
+    Median of five runs, spread two points end to end. Served from Netlify, HTTP 200, certificate
+    from Let&rsquo;s Encrypt valid to 28 November. Both redirects we put in place still work: the
+    short domain <code>bk9c.co.uk</code> returns a proper 301, and the old Weebly address sends
+    visitors on rather than stranding them.
+  </p>
+
+  <div class="group">
+    <h2>All eleven pages</h2>
+    <p class="note">Crawl, 10 September &mdash; 11 read, none failed, no findings</p>
+  </div>
+
+  <div class="tablewrap">
+    <table class="pack">
+      <thead>
+        <tr>
+          <th>Page</th><th>Words</th><th>Title</th><th>Desc</th>
+          <th>Images</th><th>No&nbsp;alt</th><th>Schema</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/</code><span class="t">Dog Walker in Basingstoke</span></td><td>1390</td><td>53</td><td>153</td><td>6</td><td>0</td><td>5</td></tr>
+        <tr><td><code>/about/</code><span class="t">About Your Dog Walker</span></td><td>722</td><td>49</td><td>126</td><td>2</td><td>0</td><td>6</td></tr>
+        <tr><td><code>/prices/</code><span class="t">Dog Walking Prices</span></td><td>467</td><td>46</td><td>154</td><td>0</td><td>0</td><td>6</td></tr>
+        <tr><td><code>/booking/</code><span class="t">Request a Booking</span></td><td>407</td><td>45</td><td>150</td><td>0</td><td>0</td><td>7</td></tr>
+        <tr><td><code>/contact/</code><span class="t">Contact Us</span></td><td>374</td><td>38</td><td>155</td><td>0</td><td>0</td><td>6</td></tr>
+        <tr><td><code>/services/dog-walking/</code><span class="t">Dog Walking in Basingstoke</span></td><td>370</td><td>54</td><td>141</td><td>4</td><td>0</td><td>6</td></tr>
+        <tr><td><code>/services/house-sitting/</code><span class="t">House Sitting in Basingstoke</span></td><td>359</td><td>56</td><td>133</td><td>4</td><td>0</td><td>6</td></tr>
+        <tr><td><code>/services/puppy-visits/</code><span class="t">Puppy Visits &amp; Sitting</span></td><td>354</td><td>50</td><td>129</td><td>4</td><td>0</td><td>6</td></tr>
+        <tr><td><code>/services/cat-and-small-animal-visits/</code><span class="t">Cat &amp; Small Animal Visits</span></td><td>351</td><td>53</td><td>130</td><td>4</td><td>0</td><td>6</td></tr>
+        <tr><td><code>/privacy/</code><span class="t">Privacy Notice</span></td><td>308</td><td>42</td><td>114</td><td>0</td><td>0</td><td>5</td></tr>
+        <tr><td><code>/services/</code><span class="t">Pet Care Services</span></td><td>250</td><td>45</td><td>146</td><td>4</td><td>0</td><td>6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">
+    Title and description lengths are in characters; Google shows roughly 60 and 155, so every one
+    of these fits. Every page carries a canonical and exactly one <code>h1</code>. Not one image
+    anywhere on the site is missing its alt text. Schema counts the structured-data blocks Google
+    can read &mdash; the service pages each declare a <code>Service</code>, the home and prices
+    pages an <code>FAQPage</code>, booking a <code>ReserveAction</code>.
+  </p>
+
+  <div class="group">
+    <h2>What it is ranking for</h2>
+    <p class="note">Hand-read off google.co.uk, logged out, 9 September</p>
+  </div>
+
+  <div class="tablewrap">
+    <table class="pack">
+      <thead><tr><th>Search</th><th>Blue links</th><th>Map pack</th></tr></thead>
+      <tbody>
+        <tr class="you"><td>dog walker basingstoke</td><td>Nowhere</td><td>Nowhere</td></tr>
+        <tr class="you"><td>dog walking basingstoke</td><td>Nowhere</td><td>Nowhere</td></tr>
+        <tr><td>basingstoke k9 companions</td><td>1st</td><td>&mdash;</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="caption">
+    Not low down &mdash; not on the results page at all for the first two, which between them are
+    the whole market for this business. First for its own name, with the old Weebly site still in
+    the index beside it. On the same day Google admitted to holding <strong>8 of the 11
+    pages</strong>.
+  </p>
+
+  <div class="group">
+    <h2>Two things our own notes disagree about</h2>
+    <p class="note">Both written by hand, both worth settling before the next report</p>
+  </div>
+
+  <article class="item">
+    <div class="num">1</div>
+    <div class="body">
+      <span class="chip">Unresolved</span>
+      <h3>Whether a Google Business Profile exists at all</h3>
+      <p>
+        The visibility report says K9&rsquo;s profile is listed as &ldquo;Basingstoke K9
+        Companions&rdquo; with no reviews showing. The client checklist, written the following day,
+        says there is no profile: Google Maps was searched for both the business name and the
+        phone number and returned nothing. One of those is wrong.
+      </p>
+      <p class="why">
+        This is not a detail. A profile that exists but is unverified is hidden by Google and looks
+        from outside exactly like no profile at all &mdash; which would explain both readings. The
+        fix differs either way: claim and verify the existing one, or create a new one and risk a
+        duplicate. It is also the single highest-value action on the list, so it should not stay
+        ambiguous.
+      </p>
+      <div class="how">
+        <h4>To settle it</h4>
+        <p>
+          Sign in to Google Maps with the account the business email uses and look under
+          <strong>Your Business Profile</strong>. That answers it in under a minute and nothing
+          else does &mdash; an unverified listing is invisible to anyone searching from outside,
+          including us.
+        </p>
+      </div>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="num">2</div>
+    <div class="body">
+      <span class="chip">Stale note</span>
+      <h3>The estate report still says the fonts were never self-hosted</h3>
+      <p>
+        The performance note in <code>health-scan-report.mjs</code> describes K9 as the one site
+        whose score will not sit still, blames Fraunces and Inter being fetched from Google, and
+        ends &ldquo;K9 never had it applied.&rdquo; The client checklist from 10 September records
+        the opposite, as done.
+      </p>
+      <p class="why">
+        The measurements side with the checklist. That note was written against a scan whose
+        five-run spread was 12 points; the 22 September scan put the spread at <strong>2</strong>,
+        with largest paint at 2.02 seconds. The spread closed, which is exactly the test the note
+        itself proposed. It has simply not been revisited since &mdash; the generator warns that
+        these notes go stale because nobody went back to them, and this one has.
+      </p>
+      <p class="why">
+        Left alone it will print that sentence on the next estate report. I have not touched it.
+        Say the word and I will rewrite it to record the result.
+      </p>
+    </div>
+  </article>
+
+  <div class="group">
+    <h2>Still outstanding from September</h2>
+    <p class="note">Nothing here is a regression &mdash; it is work that was never started</p>
+  </div>
+
+  <article class="item">
+    <div class="num">3</div>
+    <div class="body">
+      <h3>The four client actions, as far as we can see from here</h3>
+      <p>
+        The checklist asked for four things: create or claim the Google profile, collect reviews,
+        correct the directories that hold the wrong phone number, and retire the old Weebly site.
+        <strong>None of them can be verified from this machine</strong>, and no scan since has
+        recorded a change. The Weebly signpost was still answering on 22 September, which means
+        that one at least has not been done.
+      </p>
+      <p class="why">
+        Eight reviews would be enough to sit on the map beside a competitor with thirty-five. That
+        was true in September and nothing about it has changed.
+      </p>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="num">4</div>
+    <div class="body">
+      <h3>The prices page never names the town</h3>
+      <p>
+        Logged in September as a ten-minute job and still open. People search for a service plus a
+        place, and a page that never says the place cannot answer that search. One sentence fixes
+        it, and it is our page to change.
+      </p>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="num">5</div>
+    <div class="body">
+      <h3>The service pages are thin where it matters most</h3>
+      <p>
+        The home page runs to 1,390 words. The services index runs to 250, and the four service
+        pages to between 351 and 370. The crawl raises no finding about this, because none of them
+        trips a threshold &mdash; but those five pages are the ones that would answer &ldquo;dog
+        walking basingstoke&rdquo;, and they are the lightest pages on the site.
+      </p>
+      <p class="why">
+        Worth saying plainly: this would not rescue the rankings on its own. Local search for a
+        trade is decided in the map pack, and the map pack is decided by the profile and the
+        reviews. Deeper service pages are what makes the blue links worth winning once the profile
+        exists.
+      </p>
+    </div>
+  </article>
+
+  <section class="close">
+    <h2>The short version</h2>
+    <p>
+      Nothing is wrong with this website. It is fast, clean, correctly marked up and fully indexed
+      by the standards of our own crawl, and there is no technical work queued against it beyond
+      one sentence on the prices page.
+    </p>
+    <p>
+      What is missing is a Google Business Profile with reviews on it, and that is the same
+      conclusion as September. The honest summary of the last five weeks is that the site held its
+      condition and the commercial work did not move. The first useful step is also the smallest:
+      find out whether that profile exists.
+    </p>
+    <p class="sign">
+      Measured 22 September and 10 September; nothing re-measured today, as the site is not
+      reachable from here. No site has been changed.<br>
+      <strong>AvoSolution</strong> &middot; looking after the Basingstoke K9 Companions website.
+    </p>
+  </section>
+
+</div>
