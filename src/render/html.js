@@ -53,7 +53,10 @@ export function renderDocument(ctx) {
   <meta name="theme-color" content="${escapeHtml(tokens['--primary'])}">
   <meta name="generator" content="Avo Website Builder">
   <link rel="stylesheet" href="${escapeHtml(cssPath)}">
-  <link rel="icon" href="${escapeHtml(ctx.link('favicon.svg'))}" type="image/svg+xml">
+  ${profile.brand?.favicon
+    // A supplied favicon wins over the generated initials one.
+    ? `<link rel="icon" href="${escapeHtml(ctx.link(profile.brand.favicon))}">`
+    : `<link rel="icon" href="${escapeHtml(ctx.link('favicon.svg'))}" type="image/svg+xml">`}
   <link rel="manifest" href="${escapeHtml(ctx.link('site.webmanifest'))}">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 ${Object.keys(hours).length ? `  <script type="application/json" id="avo-hours">${JSON.stringify(hours)}</script>` : ''}

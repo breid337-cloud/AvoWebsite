@@ -31,10 +31,10 @@ If a client wants a webfont, add `google` and `googleWeights` to either face —
 see *Adapting it* below.
 
 **A fixed dark hero.** `hero: 'gradient'` is overridden in `extras.css` with
-the source system's cover gradient, verbatim:
+the brand-kit gradient, blue to navy, starting on the text-safe blue:
 
 ```css
-linear-gradient(128deg, #2F72C4 0%, #28558F 42%, #1E2B54 100%);
+linear-gradient(128deg, #1d6fd1 0%, #272f51 100%);
 ```
 
 Unlike every other surface in the theme, this one is dark in **both** colour
@@ -49,20 +49,24 @@ slide ground; on the web it becomes `surface`, the band that white cards sit on.
 
 | Token | Light | Dark | Source |
 | --- | --- | --- | --- |
-| `bg` | `#ffffff` | `#0e1230` | page ground (dark goes a step below navy) |
-| `surface` | `#f5f7fa` | `#1b2145` | `--bg` / `--navy` |
-| `surface2` | `#e9eef6` | `#252b57` | derived |
+| `bg` | `#ffffff` | `#141a36` | page ground (dark goes a step below navy) |
+| `surface` | `#f5f7fa` | `#272f51` | `--bg` / `--navy` |
+| `surface2` | `#e9eef6` | `#313a63` | derived |
 | `text` | `#151a2e` | `#eef2f8` | `--ink` |
 | `textMuted` | `#4a5568` | `#a8b4cc` | `--muted` |
 | `border` | `#e6ebf2` | `#2c3463` | `--line` |
-| `primary` | `#2b6cb9` | `#7fa9f5` | `--blue-deep` |
-| `accent` | `#3b82f6` | `#5b9bff` | `--blue` |
-| `inverseBg` | `#1b2145` | `#eef2f8` | `--navy` |
+| `primary` | `#1d6fd1` | `#7db8f8` | brand blue, deepened for text |
+| `accent` | `#2c8cf4` | `#2c8cf4` | brand blue |
+| `inverseBg` | `#272f51` | `#eef2f8` | brand navy |
 
-**Why `primary` is `--blue-deep`, not `--blue`.** The source system's accent,
-`#3B82F6`, is only 3.0:1 on white. `compileTokens` derives `--link` from
+**Colours come from the AvoSolution brand kit** (navy `#272f51`, blue
+`#2c8cf4`), which replaced the design system doc's `#1B2145`/`#2b6cb9` in
+December 2026.
+
+**Why `primary` is a deeper blue, not the brand blue.** The brand blue,
+`#2c8cf4`, is only 3.4:1 on white. `compileTokens` derives `--link` from
 `primary` and `avo doctor` requires links to reach 4.5:1, so the bright blue
-cannot carry link or button text. `--blue-deep` (`#2b6cb9`, 4.9:1) takes that
+cannot carry link or button text. `#1d6fd1` (4.95:1), the same hue deepened, takes that
 job. The bright blue stays on as `accent`, which in this codebase is only ever
 used for star ratings — never as a text colour on a light ground.
 
@@ -91,11 +95,12 @@ it by hand:
 ```bash
 node --input-type=module -e "
 import { contrast } from './src/util/color.js';
-console.log(contrast('#ffffff', '#2F72C4'));"
+console.log(contrast('#ffffff', '#1d6fd1'));"
 ```
 
-The lightest stop governs. White on `#2F72C4` is **4.86:1** — AA at any size.
-The next tone down, `#E6F0FF`, is only 4.22:1 and fails, which is why the
+The lightest stop governs. White on `#1d6fd1` is **4.95:1** — AA at any size.
+The brand blue `#2c8cf4` would be only 3.41:1, so the gradient does not start
+on it. Off-white tones such as `#E6F0FF` fail too, which is why the
 eyebrow, heading and subhead are all pure white and separate themselves by
 weight and tracking rather than by tone. Darken the lightest stop before
 introducing any off-white on that gradient.
