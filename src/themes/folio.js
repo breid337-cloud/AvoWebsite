@@ -13,9 +13,10 @@
  *    fonts. Keeping it means a site in this theme matches the decks exactly,
  *    makes zero third-party requests, and has no Google Fonts privacy problem.
  *    See docs/themes/folio.md for how to swap in a webfont if you want one.
- *  - `primary` is the palette's `--blue-deep`, not `--blue`. The brighter blue
- *    is only 3.0:1 on white, so it cannot carry link or button text at AA. The
- *    bright blue stays on as `accent`, where it is never a text colour.
+ *  - Colours follow the AvoSolution brand kit: navy #272f51 and blue #2c8cf4.
+ *    The brand blue is only 3.4:1 on white, so it cannot carry link or button
+ *    text at AA. `primary` is a deeper tone of the same blue (#1d6fd1, 4.95:1)
+ *    and the brand blue stays on as `accent`, where it is never a text colour.
  */
 export default {
   id: 'folio',
@@ -52,8 +53,8 @@ export default {
       // ground, on the web it is the band behind white cards.
       bg: '#ffffff', surface: '#f5f7fa', surface2: '#e9eef6',
       text: '#151a2e', textMuted: '#4a5568', border: '#e6ebf2',
-      primary: '#2b6cb9', accent: '#3b82f6', focus: '#2b6cb9',
-      inverseBg: '#1b2145', inverseText: '#eef2f8',
+      primary: '#1d6fd1', accent: '#2c8cf4', focus: '#1d6fd1',
+      inverseBg: '#272f51', inverseText: '#eef2f8',
       // #16a34a is 3.07:1 on the surface — it fails AA wherever it is used as
       // text, which it is, in the form success message. #15803d clears it.
       success: '#15803d', danger: '#e5484d',
@@ -61,23 +62,24 @@ export default {
     dark: {
       // The source system's dark slides sit on --navy, so navy becomes the
       // raised surface here and the page ground goes a step deeper.
-      bg: '#0e1230', surface: '#1b2145', surface2: '#252b57',
-      text: '#eef2f8', textMuted: '#a8b4cc', border: '#2c3463',
-      primary: '#7fa9f5', accent: '#5b9bff', focus: '#7fa9f5',
+      bg: '#141a36', surface: '#272f51', surface2: '#313a63',
+      text: '#eef2f8', textMuted: '#a8b4cc', border: '#3a4370',
+      primary: '#7db8f8', accent: '#2c8cf4', focus: '#7db8f8',
       inverseBg: '#eef2f8', inverseText: '#151a2e',
       success: '#4ade80', danger: '#ff8085',
     },
   },
   extras: {
     css: `
-/* The cover-slide gradient, verbatim from the source system. Unlike the theme
+/* The brand-kit gradient (blue to navy), starting on the text-safe blue. Unlike the theme
    surfaces this is a fixed dark ground in *both* colour schemes, so its text
    cannot come from the theme tokens — it is set light here instead.
-   Pure white is 4.86:1 on the gradient's lightest stop (#2F72C4), which is AA
-   at any size. The next tone down (#E6F0FF) is only 4.22:1, so tone is not
+   Pure white is 4.95:1 on the gradient's lightest stop (#1d6fd1), which is AA
+   at any size. The brand blue itself (#2c8cf4) would be only 3.41:1, which is
+   why the gradient starts on the deeper tone. Off-white tones fail, so tone is not
    available to separate the eyebrow from the heading; weight, size and
    tracking do that instead. */
-.hero--gradient { background: linear-gradient(128deg, #2F72C4 0%, #28558F 42%, #1E2B54 100%); }
+.hero--gradient { background: linear-gradient(128deg, #1d6fd1 0%, #272f51 100%); }
 .hero--gradient { color: #fff; --text: #fff; --text-muted: #fff; --focus: #fff; }
 .hero--gradient .eyebrow, .hero--gradient .hero__subtitle { color: #fff; }
 .hero--gradient .btn--ghost { color: #fff; border-color: rgba(255, 255, 255, .55); background: transparent; }
